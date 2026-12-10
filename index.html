@@ -147,7 +147,10 @@ html, body { background: transparent !important; }
 .logo svg{width:26px;height:26px}
 .nav nav{display:flex;gap:28px}.nav nav a{font:500 12px/1 Clash,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#bbb;transition:color .3s}.nav nav a:hover{color:#fff}
 .nav .pill{justify-self:end;height:40px}
-.nav .cta-pill{justify-self:end}
+.nav .cta-pill{justify-self:end;align-self:start;margin:0 0 -38px;height:86px;min-width:265px;padding:0 10px;font-size:32px;line-height:34px;font-family:"Clash Display",Clash,Arial,sans-serif}
+.nav .cta-pill .cta-pill__fill{top:-36px;height:158px;transform:translateY(61px) scaleY(.2273)}
+.nav .cta-pill:hover .cta-pill__fill,.nav .cta-pill:focus-visible .cta-pill__fill{transform:none}
+@media(max-width:820px){.nav .cta-pill{height:48px;min-width:0;padding:14px 24px;font-size:18px;line-height:20px;margin:0;align-self:center}.nav .cta-pill .cta-pill__fill{top:-20px;height:88px;transform:translateY(34px) scaleY(.2273)}}
 @media(max-width:820px){.nav nav{display:none}.nav{grid-template-columns:1fr auto}}
 </style>
 <header class="nav">
@@ -170,12 +173,12 @@ html, body { background: transparent !important; }
 .hv{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/7;background:conic-gradient(rgb(255 255 255 / .06) 25%,transparent 0 50%,rgb(255 255 255 / .06) 0 75%,transparent 0) 0 0/6.5px 6.5px fixed,#000;isolation:isolate;border:1px solid var(--line)}
 #field{display:none}
 .hv canvas{position:absolute;inset:0;width:100%;height:100%}
-.hv .cball{position:absolute;top:56.32%;left:27.75%;height:99.77%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.hv .cball{position:absolute;top:51.36%;left:23.91%;height:99.77%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .hv .cball canvas{position:static}
 .hv .shade{display:none}
 .hv .hvid{position:absolute;left:30.62%;top:25.03%;width:77.09%;height:auto;max-width:none;aspect-ratio:3120/1328;display:block;mix-blend-mode:lighten;pointer-events:none}
 .hv p{position:absolute;right:clamp(20px,3vw,36px);top:clamp(20px,3vw,36px);margin:0;max-width:30ch;text-align:left;font-size:clamp(15px,1.3vw,18px);color:#cfcfcf}
-.hv .lbl{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px)}
+.hv .lbl{position:absolute;left:clamp(20px,1.9vw,49px);bottom:clamp(20px,3vw,36px)}
 @media(max-width:700px){.hv .hvid{height:auto;width:150%;left:auto;right:0;top:auto;bottom:0}.meta{grid-template-columns:1fr}.hv{aspect-ratio:4/5}.hv .cball{left:50%;top:42%;height:auto;width:100%}.hv .shade{display:none}}
 </style>
 <section class="hero" aria-label="Introduction">
@@ -357,6 +360,7 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255 / .16),0 37px 94px -28px rgb(0 0 0 / 
 .ft{padding:0 var(--pad) 28px}
 .ft-big{margin:40px 0 24px}
 .ft-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft .ft-wm{margin:19px 0 5px}
 .ft-row nav{display:flex;gap:22px;flex-wrap:wrap}
 </style>
 <footer id="contact">
