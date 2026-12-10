@@ -380,22 +380,25 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255 / .16),0 37px 94px -28px rgb(0 0 0 / 
 </section>
 
 <style>
-.st2{position:relative;background:#ECEAE4;color:#000;container-type:inline-size;overflow:hidden;z-index:1}
+.st2{position:relative;background:#ECEAE4;color:#000;container-type:inline-size;overflow:clip;z-index:1}
+.st2-pw{position:absolute;left:0;right:0;top:0;height:calc(98.047cqw + 100vh);z-index:2}
+.st2-pin{position:sticky;top:0;height:100vh}
+.st2-cards{position:absolute;inset:0;z-index:4}
 .st2-in{position:relative;height:156.211cqw}
-.st2 h2{position:absolute;left:50%;top:10.586cqw;translate:-50% 0;margin:0;width:30.508cqw;text-align:center;color:#000;font-size:clamp(22px,2.031cqw,52px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase}
-.st2 .st2-sig{position:absolute;left:50%;top:23.01cqw;translate:-50% -50%;font:600 clamp(13px,.781cqw,20px)/1 Geist,Inter,sans-serif;letter-spacing:-.04em;color:#000}
+.st2 h2{position:absolute;left:50%;top:10.039cqw;translate:-50% 0;margin:0;width:80.04cqw;text-align:center;color:#000;font-size:clamp(22px,3.125cqw,80px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase}
+.st2 .st2-sig{position:absolute;left:50%;top:24.375cqw;translate:-50% -50%;font:600 clamp(16px,1.953cqw,50px)/1 Geist,Inter,sans-serif;letter-spacing:-.04em;color:#000}
 .st2 .it{position:absolute;margin:0}
-.st2 .cd{border-radius:14px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 80px -30px #000}
+.st2 .cd{border-radius:22px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 80px -30px #000}
 .st2 .cd.tall{aspect-ratio:3/4}
-.st2 video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.st2 video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:22px}
 .st2 .v1{left:2.695cqw;top:30.195cqw;width:37.148cqw}
 .st2 .k1{left:65cqw;top:24.023cqw;width:30.664cqw}
 .st2 .k2{left:65.273cqw;top:48.125cqw;width:30.664cqw}
 .st2 .k3{left:4.023cqw;top:73.555cqw;width:38.32cqw}
-.st2 .k4{left:71.992cqw;top:77.617cqw;width:23.008cqw}
+.st2 .k4{left:65.273cqw;top:72.539cqw;width:35cqw;height:auto;display:block}
 .st2 .v2{left:16.875cqw;top:113.906cqw;width:41.758cqw}
 @media(max-width:700px){
-.st2-in{height:auto;display:grid;row-gap:12vw;padding:18vw var(--pad) 22vw}
+.st2-in,.st2-cards{height:auto;display:grid;row-gap:12vw}.st2-in{padding:18vw var(--pad) 22vw}.st2-pw{position:relative;height:auto}.st2-pin,.st2-cards{position:relative;height:auto;display:grid;row-gap:4vw}
 .st2 h2,.st2 .st2-sig,.st2 .it{position:relative;left:auto;top:auto;translate:none}
 .st2 h2{width:auto;font-size:28px;justify-self:center}
 .st2 .st2-sig{justify-self:center;margin-top:-6vw}
@@ -405,14 +408,16 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255 / .16),0 37px 94px -28px rgb(0 0 0 / 
 </style>
 <section class="st2" aria-label="Studio statement">
   <div class="st2-in">
-    <h2 class="d">An independent design and build studio, shaping products and websites through clear systems, sharp type, and code that holds up.</h2>
-    <span class="st2-sig">elsomlabs</span>
+    <div class="st2-pw"><div class="st2-pin"><h2 class="d">An independent design and build studio, shaping products and websites through clear systems, sharp type, and code that holds up.</h2>
+    <span class="st2-sig">elsomlabs</span></div></div>
+    <div class="st2-cards">
     <video class="it v1" src="media/space.mp4" poster="media/space.jpg" autoplay muted loop playsinline preload="metadata"></video>
     <div class="it cd mkw k1" data-mock="3"></div>
     <div class="it cd mkw k2" data-mock="2"></div>
     <div class="it cd mkw k3" data-mock="5"></div>
-    <div class="it cd mkw k4 tall" data-mock="4" data-phone></div>
+    <img class="it k4" src="media/wexler-phone.webp" alt="Wexler Watches website on a phone" width="896" height="1120" loading="lazy">
     <video class="it v2" src="media/race.mp4" poster="media/race.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
   </div>
 </section>
 
