@@ -399,7 +399,7 @@ box-shadow:inset 0 1.5px 0 rgb(255 255 255 / .16),0 37px 94px -28px rgb(0 0 0 / 
 .st2 .v1{left:3.359cqw;top:54.727cqw;width:37.148cqw}
 .st2 .k1{left:63.047cqw;top:39.297cqw;width:30.664cqw}
 .st2 .lp{left:67.773cqw;top:32.461cqw;width:27.93cqw;height:auto;display:block;border-radius:22px}
-.st2 .ok{left:4.102cqw;top:103.711cqw;width:59.922cqw;aspect-ratio:1061/507;border-radius:22px;overflow:hidden;pointer-events:none;user-select:none;background:#e1e2e6;position:absolute}.st2 .ok img{display:block;width:100%;height:100%;object-fit:cover}.st2 .ok iframe{position:absolute;left:0;top:0;width:1920px;height:917px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:none}.st2 .ok.live iframe{opacity:1}
+.st2 .ok{left:4.102cqw;top:103.711cqw;width:48.711cqw;aspect-ratio:1247/733;border-radius:22px;overflow:hidden;pointer-events:none;user-select:none;background:#e1e2e6;position:absolute}.st2 .ok img{display:block;width:100%;height:100%;object-fit:cover}.st2 .ok iframe{position:absolute;left:0;top:0;width:1920px;height:917px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s;pointer-events:none}.st2 .ok.live iframe{opacity:1}
 .st2 .k2{left:65.039cqw;top:72.109cqw;width:30.664cqw}
 .st2 .k3{left:4.688cqw;top:98.086cqw;width:38.32cqw}
 .st2 .k4{left:70.938cqw;top:127.93cqw;width:27.773cqw;height:auto;display:block}
@@ -752,7 +752,7 @@ var fm=document.querySelector('.ftm');if(fm){fm.classList.add('pre');var io2=new
 var framed=false;try{framed=window.top!==window}catch(e){framed=true}
 if(framed||innerWidth<=700)return;
 var f=document.createElement('iframe');f.setAttribute('tabindex','-1');f.setAttribute('scrolling','no');f.setAttribute('title','OKTA/9 live preview');f.setAttribute('aria-hidden','true');f.loading='lazy';
-var fit=function(){f.style.transform='scale('+(w.clientWidth/1920)+')'};fit();new ResizeObserver(fit).observe(w);
+var fit=function(){var k=w.clientWidth/1558;f.style.transform='translateX('+(-181*k)+'px) scale('+k+')'};fit();new ResizeObserver(fit).observe(w);
 f.addEventListener('load',function(){w.classList.add('live')});f.src=w.getAttribute('data-live');w.appendChild(f)})();
 </script>
 </body>
