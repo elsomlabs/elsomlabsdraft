@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheen — Coffee bar in Chicago, IL</title>
+  <meta name="description" content="Cheen is a neighborhood coffee bar in Chicago. Espresso, pour-over, fresh pastry and a table that's always got room for you.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F130D">
+  <meta property="og:title" content="Cheen — Coffee bar in Chicago, IL">
+  <meta property="og:description" content="Espresso, pour-over, fresh pastry and a table that's always got room for you.">
+  <meta property="og:image" content="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045650_4ad47fe3-4bd8-42d2-ab45-e08d32da736c.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%231F130D%22%2F%3E%3Cpolygon%20transform%3D%22translate(18%2018)%20scale(.64)%22%20fill%3D%22%23E0313F%22%20points%3D%2250%2C0%2060.5%2C31.81%2093.3%2C25%2071%2C50%2093.3%2C75%2060.5%2C68.19%2050%2C100%2039.5%2C68.19%206.7%2C75%2029%2C50%206.7%2C25%2039.5%2C31.81%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Big+Shoulders+Text:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
+  <style>
+/* ============ Cheen — tokens ============ */
+:root {
+  --roast: #1F130D;      /* page base, dark roast */
+  --roast-2: #2C1B12;
+  --steam: #F2E6D2;      /* primary text, milk foam */
+  --steam-dim: rgba(242, 230, 210, .64);
+  --line: rgba(242, 230, 210, .16);
+  --crema: #C98A4B;      /* accent, crema */
+  --lake: #A4D3EE;       /* Chicago flag blue */
+  --star: #E0313F;       /* Chicago flag red, stars only */
+  --night: #121C30;
+  --oat: #EADBC0;
+
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --text: "Big Shoulders Text", "Arial Narrow", sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+
+  --pad: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  background: var(--roast);
+  color: var(--steam);
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.15vw, 19px);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body.is-loading { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; letter-spacing: -.01em; }
+svg use { fill: currentColor; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 200; background: var(--steam); color: var(--roast); padding: 10px 14px; border-radius: 6px; font-family: var(--text); }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--lake); outline-offset: 4px; border-radius: 4px; }
+
+.label {
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .06em;
+  color: var(--steam-dim);
+  display: flex; align-items: center; gap: 10px;
+}
+.label::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+
+/* ============ Loader ============ */
+.loader {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--roast);
+  display: grid; place-items: center;
+  transition: opacity .8s var(--ease), visibility .8s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader__inner { display: flex; align-items: center; gap: 14px; font-family: var(--text); font-weight: 600; letter-spacing: .06em; color: var(--steam-dim); }
+.loader__star { width: 18px; height: 18px; color: var(--star); animation: spin 2.4s linear infinite; }
+.loader__count { font-family: var(--display); font-size: 22px; color: var(--steam); min-width: 3ch; font-variant-numeric: tabular-nums; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============ Nav ============ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 18px var(--pad);
+  color: var(--steam);
+  mix-blend-mode: difference;
+}
+.nav a { text-decoration: none; }
+.nav__logo { display: inline-flex; align-items: flex-start; gap: 4px; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; justify-self: start; }
+.nav__logo svg { width: 11px; height: 11px; margin-top: 1px; }
+.nav__status { display: flex; align-items: center; gap: 10px; font-family: var(--text); font-weight: 600; font-size: 15px; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+.nav__dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
+.nav__dot.is-open { opacity: 1; box-shadow: 0 0 0 0 currentColor; animation: pulse 2.2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.nav__links { justify-self: end; display: flex; align-items: center; gap: clamp(14px, 2.2vw, 32px); font-family: var(--text); font-weight: 600; font-size: 16px; letter-spacing: .05em; }
+.nav__links a:not(.btn-pill) { position: relative; }
+.nav__links a:not(.btn-pill)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+.nav__links a:not(.btn-pill):hover::after { transform: scaleX(1); transform-origin: left; }
+.btn-pill { border: 1px solid currentColor; border-radius: 999px; padding: 8px 20px; transition: background .3s, color .3s; }
+.btn-pill:hover { background: var(--steam); color: #000; }
+
+/* ============ Cup stage ============ */
+.cup-stage { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.cup-stage canvas { width: 100%; height: 100%; display: block; }
+
+main, .footer { position: relative; }
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  height: 100svh; min-height: 560px;
+  display: grid; grid-template-rows: 1fr auto;
+  padding: 0 var(--pad) 28px;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgba(201, 138, 75, .32), transparent 70%),
+    var(--roast);
+  overflow: hidden;
+}
+.hero__kicker {
+  position: absolute; top: 96px; left: var(--pad);
+  font-family: var(--text); font-weight: 600; letter-spacing: .06em; font-size: 15px; color: var(--steam-dim);
+}
+.hero__word {
+  display: flex; justify-content: space-between;
+  font-family: var(--display); font-weight: 900;
+  font-size: min(35vw, 54svh);
+  line-height: .78; letter-spacing: -.01em;
+  color: var(--steam);
+  margin: 0 -.02em;
+  align-self: end;
+  position: relative; z-index: 1;
+}
+.hero__word span { display: inline-block; }
+.hero__word { overflow: hidden; padding-top: .04em; }
+.hero__foot {
+  display: flex; justify-content: space-between; gap: 24px;
+  padding-top: 22px; margin-top: 10px; border-top: 1px solid var(--line);
+  font-family: var(--text); font-weight: 600; letter-spacing: .05em; font-size: 15px; color: var(--steam-dim);
+}
+.hero__scroll { display: inline-flex; align-items: center; gap: 10px; }
+.hero__scroll::after { content: ""; width: 1px; height: 18px; background: currentColor; animation: drip 1.8s var(--ease) infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* ============ Manifesto ============ */
+.manifesto {
+  min-height: 100svh;
+  padding: clamp(120px, 16vh, 180px) var(--pad) clamp(80px, 12vh, 140px);
+  display: grid; align-content: center; gap: 48px;
+}
+.manifesto__text {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 6.6vw, 112px);
+  line-height: .95; letter-spacing: .002em;
+  max-width: 13.5em;
+  width: 57%;
+}
+.manifesto__text .w { opacity: .16; transition: opacity .25s linear; }
+.manifesto__text .w.is-on { opacity: 1; }
+.manifesto__text em { color: var(--crema); font-size: 1.04em; }
+.manifesto__body { max-width: 34ch; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.65; color: var(--steam-dim); }
+
+/* ============ Marquee ============ */
+.marquee {
+  border-block: 1px solid var(--line);
+  padding: 26px 0; overflow: hidden;
+  background: var(--roast);
+  position: relative;
+}
+.marquee__track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
+.marquee__row { display: flex; align-items: center; gap: clamp(22px, 3vw, 48px); padding-right: clamp(22px, 3vw, 48px); white-space: nowrap; }
+.marquee__row span { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 7vw, 120px); line-height: 1; }
+.marquee__row em { font-size: clamp(44px, 6.4vw, 108px); line-height: 1; color: var(--crema); }
+.marquee__row svg { width: clamp(22px, 2.4vw, 40px); height: clamp(22px, 2.4vw, 40px); color: var(--star); flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+/* ============ The day (pinned horizontal) ============ */
+.day { position: relative; height: 100svh; overflow: hidden; background: var(--oat); }
+.day__bar { position: absolute; top: 84px; left: var(--pad); right: var(--pad); z-index: 3; display: flex; justify-content: space-between; color: var(--roast); }
+.day__bar .label { color: inherit; opacity: .7; }
+.day__hint::before { display: none; }
+.day__track { display: flex; height: 100%; width: max-content; will-change: transform; }
+.panel {
+  position: relative; width: 100vw; height: 100%;
+  display: grid; grid-template-columns: 1.15fr minmax(300px, 30vw) minmax(260px, 26vw); align-items: center; gap: clamp(24px, 3vw, 56px);
+  padding: 120px var(--pad) 110px;
+  overflow: hidden;
+}
+.panel--morning { background: var(--oat); color: var(--roast); }
+.panel--noon { background: var(--lake); color: #13233D; }
+.panel--golden { background: var(--crema); color: #24140B; }
+.panel--night { background: var(--night); color: var(--steam); }
+.panel__num {
+  position: absolute; right: 4vw; top: 50%; transform: translateY(-50%);
+  font-family: var(--display); font-weight: 900; font-size: min(64vh, 46vw); line-height: .8;
+  color: transparent; -webkit-text-stroke: 1.5px currentColor; opacity: .22;
+  pointer-events: none; letter-spacing: -.02em;
+}
+.panel__copy { grid-column: 2; position: relative; z-index: 2; }
+.panel__time { font-family: var(--text); font-weight: 600; font-size: 15px; letter-spacing: .06em; opacity: .72; margin-bottom: 18px; }
+.panel h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 8.5vw, 150px); line-height: .84; margin-bottom: 28px; }
+.panel h3 em { display: block; font-size: .78em; line-height: 1; }
+.panel__copy p:last-child { max-width: 30ch; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.6; }
+.panel__photo { grid-column: 3; position: relative; z-index: 2; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+.panel__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.day__progress { position: absolute; left: var(--pad); right: var(--pad); bottom: 28px; z-index: 3; color: var(--roast); transition: color .4s; }
+.day__rail { height: 2px; background: currentColor; opacity: .2; position: relative; }
+.day__fill { position: absolute; inset: 0; background: currentColor; transform-origin: left; transform: scaleX(0); opacity: 1; }
+.day__progress .day__rail { opacity: 1; background: color-mix(in srgb, currentColor 22%, transparent); }
+.day__ticks { display: flex; justify-content: space-between; margin-top: 12px; font-family: var(--text); font-weight: 600; font-size: 14px; letter-spacing: .05em; opacity: .8; }
+
+/* ============ Menu ============ */
+.menu { padding: clamp(110px, 16vh, 180px) var(--pad) clamp(90px, 12vh, 140px); background: var(--roast); position: relative; overflow-x: clip; }
+.menu__head { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vh, 72px); }
+.menu__title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 10vw, 172px); line-height: .84; }
+.menu__title em { color: var(--crema); }
+.menu__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tabs button {
+  appearance: none; cursor: pointer;
+  font-family: var(--text); font-weight: 600; font-size: 16px; letter-spacing: .05em;
+  color: var(--steam); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.tabs button sup { font-size: 11px; opacity: .6; margin-left: 2px; }
+.tabs button:hover { border-color: var(--steam-dim); }
+.tabs button[aria-selected="true"] { background: var(--steam); color: var(--roast); border-color: var(--steam); }
+.items li {
+  display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end;
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+  transition: padding .4s var(--ease);
+}
+.items li:hover { padding-left: 12px; }
+.items h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 54px); line-height: .95; }
+.items p { font-style: italic; font-weight: 300; color: var(--steam-dim); margin-top: 4px; }
+.items span { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 1.8vw, 28px); color: var(--crema); font-variant-numeric: tabular-nums; }
+.items.is-entering li { animation: itemIn .6s var(--ease) both; }
+.items.is-entering li:nth-child(2) { animation-delay: .04s; } .items.is-entering li:nth-child(3) { animation-delay: .08s; }
+.items.is-entering li:nth-child(4) { animation-delay: .12s; } .items.is-entering li:nth-child(5) { animation-delay: .16s; } .items.is-entering li:nth-child(6) { animation-delay: .2s; }
+@keyframes itemIn { from { opacity: 0; transform: translateY(14px); } }
+.menu__note { margin-top: 26px; font-family: var(--text); font-weight: 600; letter-spacing: .05em; font-size: 15px; color: var(--steam-dim); }
+.menu__photo { position: sticky; top: 110px; aspect-ratio: 1; border-radius: 4px; overflow: visible; }
+.menu__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+.menu__photo img.is-active { opacity: 1; transform: none; }
+.badge { position: absolute; right: -54px; top: -54px; width: 136px; height: 136px; display: grid; place-items: center; }
+.badge__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 22s linear infinite; }
+.badge__ring text { font-family: var(--text); font-weight: 600; font-size: 15.5px; letter-spacing: .14em; fill: var(--steam); }
+.badge__star { width: 26px; height: 26px; color: var(--star); }
+
+/* ============ Statement ============ */
+.statement {
+  position: relative;
+  padding: clamp(140px, 22vh, 240px) var(--pad) clamp(90px, 12vh, 140px);
+  text-align: center;
+  display: grid; justify-items: center; gap: 36px;
+  overflow-x: clip;
+}
+.statement .label { justify-self: start; }
+.statement__title {
+  position: relative; z-index: 6;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(52px, 14.5vw, 260px); line-height: .82;
+  mix-blend-mode: difference; color: var(--steam);
+}
+.statement__title .line { display: block; }
+.statement__title em { font-size: .82em; margin-right: .08em; }
+.statement__body { max-width: 34ch; font-size: clamp(18px, 1.4vw, 22px); color: var(--steam-dim); position: relative; z-index: 6; }
+.statement__photo { width: 100%; margin-top: clamp(40px, 7vh, 90px); border-radius: 4px; overflow: hidden; position: relative; z-index: 6; aspect-ratio: 21 / 9; }
+.statement__photo img { width: 100%; height: 118%; object-fit: cover; }
+
+/* ============ Visit ============ */
+.visit {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(32px, 5vw, 90px);
+  padding: clamp(110px, 16vh, 180px) var(--pad) clamp(90px, 12vh, 140px);
+  border-top: 1px solid var(--line);
+  align-items: end;
+}
+.visit__main { display: grid; gap: 34px; }
+.visit__title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(72px, 11vw, 190px); line-height: .82; }
+.visit__title em { display: block; color: var(--crema); font-size: .8em; }
+.visit__cta {
+  width: 150px; height: 150px; border-radius: 50%;
+  background: var(--crema); color: var(--roast); text-decoration: none;
+  display: grid; place-items: center; align-content: center; gap: 6px;
+  font-family: var(--text); font-weight: 700; letter-spacing: .05em; font-size: 15px;
+  transition: transform .5s var(--ease), background .3s;
+}
+.visit__cta svg { width: 22px; height: 22px; transition: transform .4s var(--ease); }
+.visit__cta:hover { transform: scale(1.06) rotate(-4deg); background: var(--steam); }
+.visit__cta:hover svg { transform: translate(3px, -3px); }
+.visit__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; padding-top: 30px; border-top: 1px solid var(--line); }
+.visit__grid .label { margin-bottom: 14px; }
+.visit__grid p { line-height: 1.5; }
+.muted { color: var(--steam-dim); font-style: italic; font-weight: 300; }
+.link { display: inline-block; margin-top: 14px; font-family: var(--text); font-weight: 600; letter-spacing: .05em; font-size: 15px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.link:hover { color: var(--crema); }
+.hours { display: grid; grid-template-columns: auto auto; gap: 6px 18px; }
+.hours dt { color: var(--steam-dim); white-space: nowrap; }
+.hours dd { white-space: nowrap; }
+.hours dd { font-family: var(--display); font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
+.visit__photo { aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; position: relative; z-index: 6; }
+.visit__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============ Footer ============ */
+.footer {
+  min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: 100px var(--pad) 22px;
+  background: radial-gradient(70% 60% at 50% 75%, rgba(201, 138, 75, .22), transparent 70%), var(--roast);
+  overflow: hidden;
+}
+.footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; position: relative; z-index: 6; }
+.footer__title { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 7vw, 120px); line-height: .84; }
+.footer__title em { display: block; color: var(--crema); font-size: .82em; }
+.footer__links { display: grid; gap: 10px; text-align: right; }
+.footer__links a { font-family: var(--text); font-weight: 600; letter-spacing: .05em; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: border-color .3s; }
+.footer__links a:hover { border-color: var(--steam); }
+.footer__word {
+  align-self: end;
+  font-family: var(--display); font-weight: 900; text-align: center;
+  font-size: 37.5vw; line-height: .74; letter-spacing: -.01em;
+  margin: 0 -.02em -.02em;
+  color: var(--steam);
+  position: relative; z-index: 4;
+}
+.footer__bar {
+  position: relative; z-index: 6;
+  display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between;
+  padding-top: 18px; border-top: 1px solid var(--line);
+  font-family: var(--text); font-weight: 600; letter-spacing: .05em; font-size: 14px; color: var(--steam-dim);
+}
+.footer__bar a { text-decoration: none; }
+.footer__bar a:hover { color: var(--steam); }
+.footer__made { display: inline-flex; align-items: center; gap: 8px; }
+.footer__made svg { width: 12px; height: 12px; color: var(--star); }
+
+/* ============ Overlays ============ */
+.grain {
+  position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-5%)} 60%{transform:translate(-6%,-2%)} 80%{transform:translate(5%,4%)} 100%{transform:translate(0,0)} }
+.vignette { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: radial-gradient(120% 100% at 50% 50%, transparent 60%, rgba(10, 5, 2, .45)); }
+
+.cursor { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: none; mix-blend-mode: difference; }
+.cursor__ring, .cursor__dot { position: absolute; left: 0; top: 0; border-radius: 50%; }
+.cursor__ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid var(--steam); transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s; }
+.cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--steam); }
+.cursor.is-hover .cursor__ring { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: rgba(242, 230, 210, .9); }
+@media (hover: hover) and (pointer: fine) {
+  .cursor { display: block; }
+  body, a, button { cursor: none; }
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1000px) {
+  .panel { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: end; padding-bottom: 96px; gap: 22px; }
+  .panel__copy { grid-column: 1; max-width: 34rem; }
+  .panel__photo { grid-column: 1; grid-row: 1; width: min(42vw, 260px); justify-self: end; }
+  .panel h3 { margin-bottom: 16px; }
+  .manifesto__text { width: 100%; }
+  .menu__grid { grid-template-columns: 1fr; }
+  .menu__photo { position: relative; top: 0; max-width: 560px; }
+  .badge { right: -14px; top: -40px; width: 110px; height: 110px; }
+  .visit { grid-template-columns: 1fr; }
+  .visit__photo { max-width: 520px; }
+}
+@media (max-width: 720px) {
+  .nav { grid-template-columns: auto 1fr; }
+  .nav__status { display: none; }
+  .nav__links a:not(.btn-pill) { display: none; }
+  .hero__kicker { top: 84px; }
+  .hero__foot { flex-direction: column; gap: 6px; }
+  .manifesto { gap: 32px; }
+  .panel__photo { width: 46vw; }
+  .panel__num { font-size: 70vw; top: 38%; }
+  .day__ticks { font-size: 12px; }
+  .visit__grid { grid-template-columns: 1fr; }
+  .footer__top { flex-direction: column; }
+  .footer__links { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .marquee__track { animation: none; }
+}
+</style>
+</head>
+<body class="is-loading">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 100 100">
+      <polygon points="50,0 60.5,31.81 93.3,25 71,50 93.3,75 60.5,68.19 50,100 39.5,68.19 6.7,75 29,50 6.7,25 39.5,31.81"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#manifesto">Skip to content</a>
+
+  <!-- Loader -->
+  <div class="loader" role="status" aria-label="Loading">
+    <div class="loader__inner">
+      <svg class="loader__star"><use href="#star"/></svg>
+      <span class="loader__word">Brewing</span>
+      <span class="loader__count" data-count>0</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Cheen, back to top">
+      <span>Cheen</span><svg><use href="#star"/></svg>
+    </a>
+    <p class="nav__status" aria-live="polite">
+      <span class="nav__dot" data-open-dot></span>
+      <span data-status>Chicago</span>
+    </p>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#day">The day</a>
+      <a href="#menu">Menu</a>
+      <a class="btn-pill" href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <!-- 3D cup canvas -->
+  <div class="cup-stage" aria-hidden="true"><canvas id="cup"></canvas></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top" data-cup="hero">
+      <h1 class="visually-hidden">Cheen, a coffee bar in Chicago</h1>
+      <p class="hero__kicker">Coffee bar in Chicago, Illinois</p>
+      <div class="hero__word" aria-hidden="true">
+        <span>C</span><span>H</span><span>E</span><span>E</span><span>N</span>
+      </div>
+      <p class="hero__foot">
+        <span>Espresso, pour-over and fresh pastry</span>
+        <span class="hero__scroll">Scroll for a cup</span>
+      </p>
+    </section>
+
+    <!-- Manifesto -->
+    <section class="manifesto" id="manifesto" data-cup="manifesto">
+      <p class="label">Manifesto</p>
+      <h2 class="manifesto__text" data-reveal-words>
+        Cheen isn’t a pit stop. It’s the slow part of your morning, the corner where somebody knows how you take it, and the table you keep coming <em>back to.</em>
+      </h2>
+      <p class="manifesto__body">
+        Walk in, stay a while, bring a friend. The barista has your name down before you’ve finished ordering, and the regular at the next table always has a recommendation. That’s just how it goes here.
+      </p>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee" aria-label="What we pour">
+      <div class="marquee__track">
+        <div class="marquee__row">
+          <span>Espresso</span><svg><use href="#star"/></svg>
+          <em>cortado</em><svg><use href="#star"/></svg>
+          <span>Flat white</span><svg><use href="#star"/></svg>
+          <em>pour-over</em><svg><use href="#star"/></svg>
+          <span>Cold brew</span><svg><use href="#star"/></svg>
+          <em>morning buns</em><svg><use href="#star"/></svg>
+          <span>Croissants</span><svg><use href="#star"/></svg>
+          <em>horchata latte</em><svg><use href="#star"/></svg>
+        </div>
+        <div class="marquee__row" aria-hidden="true">
+          <span>Espresso</span><svg><use href="#star"/></svg>
+          <em>cortado</em><svg><use href="#star"/></svg>
+          <span>Flat white</span><svg><use href="#star"/></svg>
+          <em>pour-over</em><svg><use href="#star"/></svg>
+          <span>Cold brew</span><svg><use href="#star"/></svg>
+          <em>morning buns</em><svg><use href="#star"/></svg>
+          <span>Croissants</span><svg><use href="#star"/></svg>
+          <em>horchata latte</em><svg><use href="#star"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- A day at Cheen (pinned horizontal) -->
+    <section class="day" id="day" data-cup="day" aria-label="A day at Cheen">
+      <div class="day__bar">
+        <p class="label">A day at Cheen</p>
+        <p class="label day__hint">Keep scrolling</p>
+      </div>
+      <div class="day__track">
+        <article class="panel panel--morning">
+          <span class="panel__num" aria-hidden="true">6:30</span>
+          <div class="panel__copy">
+            <p class="panel__time">Morning, 6:30 am</p>
+            <h3>First <em>pour</em></h3>
+            <p>The L rattles past, the machine warms up, and the first shot of the day goes to whoever’s waiting at the door. Usually the same three people.</p>
+          </div>
+          <figure class="panel__photo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045516_c5c1b14e-965f-4771-8d83-9ce8ddec65a5.png" alt="A barista pulls the first espresso of the morning as sunrise comes through the window, the L tracks outside" loading="lazy" width="1400" height="1750"></figure>
+        </article>
+        <article class="panel panel--noon">
+          <span class="panel__num" aria-hidden="true">12</span>
+          <div class="panel__copy">
+            <p class="panel__time">Noon, 12:00 pm</p>
+            <h3>Midday <em>rush</em></h3>
+            <p>Pour-overs for the office crowd, iced lattes even in January. The line moves fast because we already know your order.</p>
+          </div>
+          <figure class="panel__photo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045646_a1558586-5c3d-48d6-8e4a-f5ef9ad8a61f.png" alt="A barista's hands making a pour-over beside a row of iced coffees" loading="lazy" width="1400" height="1750"></figure>
+        </article>
+        <article class="panel panel--golden">
+          <span class="panel__num" aria-hidden="true">4:30</span>
+          <div class="panel__copy">
+            <p class="panel__time">Afternoon, 4:30 pm</p>
+            <h3>Golden <em>hour</em></h3>
+            <p>Sun comes in sideways off the street. Laptops close, croissants get split, and nobody’s in a hurry anymore.</p>
+          </div>
+          <figure class="panel__photo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045515_4ac9c383-3b89-444e-a2ef-f98547aad5a1.png" alt="Two friends talking over lattes in low golden afternoon light, a Chicago street outside" loading="lazy" width="1400" height="1750"></figure>
+        </article>
+        <article class="panel panel--night">
+          <span class="panel__num" aria-hidden="true">9</span>
+          <div class="panel__copy">
+            <p class="panel__time">Evening, 9:00 pm</p>
+            <h3>After <em>dark</em></h3>
+            <p>Lamps low, a record on, decaf and dessert. The city’s loud. In here, it isn’t.</p>
+          </div>
+          <figure class="panel__photo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045515_b7e741b8-5cfb-48a3-bb23-ebcebbe4eb55.png" alt="The café glowing warm at night, seen from a snowy sidewalk" loading="lazy" width="1400" height="1750"></figure>
+        </article>
+      </div>
+      <div class="day__progress" aria-hidden="true">
+        <div class="day__rail"><div class="day__fill"></div></div>
+        <div class="day__ticks"><span>6:30 am</span><span>12 pm</span><span>4:30 pm</span><span>9 pm</span></div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu" id="menu" data-cup="menu">
+      <div class="menu__head">
+        <p class="label">Menu</p>
+        <h2 class="menu__title">What are you <em>having?</em></h2>
+      </div>
+
+      <div class="menu__grid">
+        <div class="menu__list">
+          <div class="tabs" role="tablist" aria-label="Menu categories">
+            <button role="tab" id="tab-hot" aria-selected="true" aria-controls="pane-hot">Hot <sup>6</sup></button>
+            <button role="tab" id="tab-cold" aria-selected="false" aria-controls="pane-cold" tabindex="-1">Cold <sup>5</sup></button>
+            <button role="tab" id="tab-bakery" aria-selected="false" aria-controls="pane-bakery" tabindex="-1">Bakery <sup>4</sup></button>
+          </div>
+
+          <ul class="items" role="tabpanel" id="pane-hot" aria-labelledby="tab-hot">
+            <li><div><h3>Espresso</h3><p>Short, bright, exact</p></div><span>$3.75</span></li>
+            <li><div><h3>Cortado</h3><p>Equal parts espresso and warm milk</p></div><span>$4.50</span></li>
+            <li><div><h3>Cappuccino</h3><p>Deep foam, strong backbone</p></div><span>$5.00</span></li>
+            <li><div><h3>Flat white</h3><p>Double ristretto, thin silky milk</p></div><span>$5.25</span></li>
+            <li><div><h3>Latte</h3><p>Milk, espresso, patience</p></div><span>$5.50</span></li>
+            <li><div><h3>Pour-over</h3><p>Single origin, rotating every week</p></div><span>$6.00</span></li>
+          </ul>
+          <ul class="items" role="tabpanel" id="pane-cold" aria-labelledby="tab-cold" hidden>
+            <li><div><h3>Cold brew</h3><p>Steeped for 18 hours</p></div><span>$5.00</span></li>
+            <li><div><h3>Iced latte</h3><p>Yes, even in January</p></div><span>$5.75</span></li>
+            <li><div><h3>Espresso tonic</h3><p>Espresso over tonic, orange peel</p></div><span>$6.00</span></li>
+            <li><div><h3>Horchata cold brew</h3><p>Cinnamon, rice milk, cold brew</p></div><span>$6.25</span></li>
+            <li><div><h3>Iced maple oat</h3><p>Oat milk, maple, double shot</p></div><span>$6.50</span></li>
+          </ul>
+          <ul class="items" role="tabpanel" id="pane-bakery" aria-labelledby="tab-bakery" hidden>
+            <li><div><h3>Almond croissant</h3><p>Baked every morning before we open</p></div><span>$5.25</span></li>
+            <li><div><h3>Cardamom morning bun</h3><p>Orange zest, cardamom sugar</p></div><span>$4.75</span></li>
+            <li><div><h3>Olive oil cake</h3><p>Lemon, a little sea salt</p></div><span>$4.50</span></li>
+            <li><div><h3>Egg &amp; bacon brioche</h3><p>Soft egg, sharp cheddar, chili crisp mayo</p></div><span>$9.50</span></li>
+          </ul>
+
+          <p class="menu__note">Ask about oat and almond milk, decaf and this month’s seasonal drink.</p>
+        </div>
+
+        <figure class="menu__photo">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045518_17cf989d-6e7f-4cda-961a-a15d29c00233.png" data-photo="hot" alt="A cappuccino, a flat white and an espresso on a walnut table" width="1400" height="1400" loading="lazy">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045519_60e690a0-db9a-46fc-a1ed-eb7afadf1019.png" data-photo="cold" alt="An iced latte, a cold brew and an espresso tonic with orange peel" width="1400" height="1400" loading="lazy">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045516_4187e4d5-f71c-46ef-bbee-d0ede3fbad53.png" data-photo="bakery" alt="Almond croissant, morning bun, olive oil cake and a breakfast sandwich" width="1400" height="1400" loading="lazy">
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200" class="badge__ring">
+              <defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#badge-circle">Ground fresh every morning · Chicago · Ground fresh every morning · Chicago ·</textPath></text>
+            </svg>
+            <svg class="badge__star"><use href="#star"/></svg>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="statement" id="community" data-cup="statement">
+      <p class="label">Community</p>
+      <h2 class="statement__title">
+        <span class="line">Everybody’s</span>
+        <span class="line"><em>a</em> regular</span>
+        <span class="line">here.</span>
+      </h2>
+      <p class="statement__body">Grabbing one to go or staying until we flip the chairs, there’s always a seat at your table.</p>
+      <figure class="statement__photo">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045516_c367c89b-8eb4-4ddb-ad5f-818ce89998de.png" alt="Neighbors of all ages laughing around a long wooden table at Cheen on a snowy morning" loading="lazy" width="2400" height="1028">
+      </figure>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit" id="visit" data-cup="visit">
+      <div class="visit__main">
+        <p class="label">Visit</p>
+        <h2 class="visit__title">Come in for <em>a cup.</em></h2>
+        <a class="visit__cta" href="https://maps.google.com/?q=Chicago,+IL" target="_blank" rel="noopener">
+          <span>Get directions</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+
+        <div class="visit__grid">
+          <div>
+            <h3 class="label">Address</h3>
+            <p>Chicago, Illinois<br><span class="muted">Street address coming soon</span></p>
+            <a class="link" href="https://maps.google.com/?q=Chicago,+IL" target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+          <div>
+            <h3 class="label">Hours</h3>
+            <dl class="hours">
+              <dt>Monday to Friday</dt><dd>6:30 am to 9 pm</dd>
+              <dt>Saturday</dt><dd>7 am to 10 pm</dd>
+              <dt>Sunday</dt><dd>7 am to 8 pm</dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="label">Follow along</h3>
+            <p>New roasts, weekend music and the daily bake.</p>
+            <a class="link" href="#" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <figure class="visit__photo">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045650_4ad47fe3-4bd8-42d2-ab45-e08d32da736c.png" alt="Cheen's corner storefront in a brick Chicago building, gold lettering on the window" loading="lazy" width="1400" height="1750">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="footer" data-cup="footer">
+    <div class="footer__top">
+      <h2 class="footer__title">See you <em>at Cheen.</em></h2>
+      <ul class="footer__links">
+        <li><a href="#top">Back to top</a></li>
+        <li><a href="#" rel="noopener">Instagram</a></li>
+        <li><a href="https://maps.google.com/?q=Chicago,+IL" target="_blank" rel="noopener">Map</a></li>
+      </ul>
+    </div>
+    <div class="footer__word" aria-hidden="true">CHEEN</div>
+    <div class="footer__bar">
+      <span>© 2026 Cheen Coffee</span>
+      <span>Chicago, Illinois</span>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <span class="footer__made">Brewed in Chicago <svg><use href="#star"/></svg></span>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script type="module">
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.170.0/three.module.min.js';
+
+/* ===== cup.js ===== */
+// Cheen — the 3D cup. Geometry, materials and a render loop that eases toward
+// a shared state object. The page choreography (main.js) tweens `cup` and `stage`.
+
+const cup = { x: 0, y: -0.12, s: 0.46, rx: 0.3, ry: -0.45, rz: -0.08, saucer: 0, steam: 1 };
+const stage = { intro: 0, velocity: 0, light: { r: 1, g: 0.86, b: 0.7 } };
+
+const V2 = (x, y) => new THREE.Vector2(x, y);
+const spline = (pts, n) => new THREE.SplineCurve(pts.map(([x, y]) => V2(x, y))).getPoints(n);
+const damp = THREE.MathUtils.damp;
+
+// Radius of a profile at height y (profile must be monotonic in y on the segment we hit).
+function radiusAt(profile, y) {
+  for (let i = 0; i < profile.length - 1; i++) {
+    const a = profile[i], b = profile[i + 1];
+    if ((a.y - y) * (b.y - y) <= 0 && a.y !== b.y) return a.x + ((y - a.y) / (b.y - a.y)) * (b.x - a.x);
+  }
+  return profile[profile.length - 1].x;
+}
+
+/* ---------- Geometry (cup is ~0.95 units tall, origin at its base) ---------- */
+const FILL = 0.84;
+function buildCup(segments) {
+  const outer = spline([[0.3, 0.03], [0.342, 0.08], [0.44, 0.2], [0.522, 0.38], [0.566, 0.58], [0.583, 0.78], [0.587, 0.95]], 56);
+  const lipC = V2(0.573, 0.95), lip = [];
+  for (let i = 1; i < 12; i++) { const a = (i / 12) * Math.PI; lip.push(V2(lipC.x + 0.014 * Math.cos(a), lipC.y + 0.014 * Math.sin(a))); }
+  const inner = spline([[0.559, 0.95], [0.554, 0.78], [0.536, 0.58], [0.492, 0.4], [0.416, 0.245], [0.312, 0.132], [0.17, 0.088], [0.001, 0.08]], 56);
+
+  const split = outer.findIndex((p) => p.y >= 0.12);
+  const footPts = [V2(0.001, 0), V2(0.262, 0), V2(0.286, 0.006), V2(0.298, 0.02), ...outer.slice(0, split + 1)];
+  const bodyPts = [...outer.slice(split), ...lip, ...inner];
+
+  const band = [];
+  const y0 = 0.42, y1 = 0.67;
+  for (let i = 0; i <= 20; i++) { const y = y0 + ((y1 - y0) * i) / 20; band.push(V2(radiusAt(outer, y) * 1.004 + 0.001, y)); }
+  const decalAspect = 3.2; // canvas width / height
+  const arc = ((y1 - y0) * decalAspect) / radiusAt(outer, (y0 + y1) / 2);
+
+  const handleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.56, 0.82, 0), new THREE.Vector3(0.725, 0.855, 0), new THREE.Vector3(0.855, 0.765, 0),
+    new THREE.Vector3(0.872, 0.595, 0), new THREE.Vector3(0.795, 0.46, 0), new THREE.Vector3(0.645, 0.405, 0),
+    new THREE.Vector3(0.51, 0.392, 0),
+  ], false, 'catmullrom', 0.5);
+  const handle = new THREE.TubeGeometry(handleCurve, 96, 0.041, 24, false);
+  handle.scale(1, 1, 1.4);
+
+  const liquid = new THREE.CircleGeometry(radiusAt(inner.slice().reverse(), FILL) - 0.002, segments);
+  liquid.rotateX(-Math.PI / 2);
+  liquid.translate(0, FILL, 0);
+
+  return {
+    foot: new THREE.LatheGeometry(footPts, segments),
+    body: new THREE.LatheGeometry(bodyPts, segments),
+    decal: new THREE.LatheGeometry(band, 72, -arc / 2, arc),
+    handle,
+    liquid,
+  };
+}
+
+function buildSaucer(segments) {
+  const pts = spline([[0.001, 0], [0.35, 0], [0.39, 0.022], [0.62, 0.046], [0.86, 0.1], [0.975, 0.14]], 36);
+  const c = V2(0.975, 0.155);
+  for (let i = -4; i <= 5; i++) { const a = (i / 10) * Math.PI; pts.push(V2(c.x + 0.016 * Math.cos(a), c.y + 0.016 * Math.sin(a))); }
+  pts.push(...spline([[0.958, 0.162], [0.82, 0.122], [0.6, 0.076], [0.41, 0.063], [0.35, 0.071], [0.32, 0.067], [0.001, 0.059]], 36));
+  return new THREE.LatheGeometry(pts, segments);
+}
+
+/* ---------- Textures ---------- */
+function starPath(ctx, cx, cy, r) {
+  ctx.beginPath();
+  for (let k = 0; k < 12; k++) {
+    const a = ((k * 30 - 90) * Math.PI) / 180, rr = k % 2 ? r * 0.42 : r;
+    ctx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+  }
+  ctx.closePath();
+}
+
+function logoTexture(renderer) {
+  const c = document.createElement('canvas');
+  c.width = 2048; c.height = 640;
+  const ctx = c.getContext('2d');
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#1F130D';
+  ctx.font = '900 560px "Big Shoulders Display", "Arial Narrow", sans-serif';
+  ctx.fillText('CHEEN', 1024, 440);
+  ctx.font = '700 64px "Big Shoulders Text", "Arial Narrow", sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '18px';
+  ctx.fillText('CHICAGO', 790, 590);
+  ctx.fillText('COFFEE', 1262, 590);
+  ctx.fillStyle = '#C8323C';
+  starPath(ctx, 1024, 568, 40); ctx.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return t;
+}
+
+// The latte photo, with a crema ring darkening toward the wall so it sits in the cup.
+function latteTexture(renderer, img) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1024;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#7b4526'; ctx.fillRect(0, 0, 1024, 1024);
+  if (img) { ctx.save(); ctx.translate(512, 512); ctx.rotate(-Math.PI / 2); ctx.drawImage(img, -540, -540, 1080, 1080); ctx.restore(); }
+  const g = ctx.createRadialGradient(512, 512, 400, 512, 512, 512);
+  g.addColorStop(0, 'rgba(60,28,10,0)');
+  g.addColorStop(0.7, 'rgba(60,28,10,.35)');
+  g.addColorStop(1, 'rgba(38,16,5,.85)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 1024);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return t;
+}
+
+// A studio of soft boxes baked into an environment map: gives the glaze real reflections.
+function studioEnvironment(renderer) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#060302');
+  const plane = new THREE.PlaneGeometry(1, 1);
+  const disc = new THREE.CircleGeometry(0.5, 48);
+  const boxes = [
+    { g: plane, color: '#ffd8ad', i: 3.0, p: [-5, 1, 2], r: [0, Math.PI / 2, 0], s: [3, 7, 1] },
+    { g: plane, color: '#ffffff', i: 1.7, p: [5, 0.5, 3], r: [0, -Math.PI / 2, 0], s: [2, 6, 1] },
+    { g: disc, color: '#ffeedd', i: 1.4, p: [0, 1, 9], r: [0, 0, 0], s: [3, 3, 3] },
+    { g: plane, color: '#ff9150', i: 0.6, p: [0, -4, 0], r: [-Math.PI / 2, 0, 0], s: [10, 10, 1] },
+    { g: plane, color: '#cfe6f5', i: 0.5, p: [0, 6, -2], r: [Math.PI / 2, 0, 0], s: [6, 3, 1] },
+  ];
+  boxes.forEach(({ g, color, i, p, r, s }) => {
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(i), side: THREE.DoubleSide, toneMapped: false }));
+    m.position.set(...p); m.rotation.set(...r); m.scale.set(...s);
+    scene.add(m);
+  });
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  return pmrem.fromScene(scene, 0.02).texture;
+}
+
+/* ---------- Steam ---------- */
+const steamVert = /* glsl */`
+  varying vec2 vUv;
+  void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`;
+const steamFrag = /* glsl */`
+  uniform float uTime, uOpacity, uSeed; uniform vec3 uColor;
+  varying vec2 vUv;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+    return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+  float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a*noise(p); p = p*2.03 + 7.1; a *= 0.5; } return v; }
+  void main(){
+    float t = uTime * 0.28 + uSeed;
+    vec2 uv = vUv;
+    float bend = (fbm(vec2(uv.y * 1.3 - t * 0.5, uSeed)) - 0.5) * 0.9 * uv.y;
+    float x = uv.x - 0.5 + bend;
+    float n = fbm(vec2(x * 3.0 + uSeed, uv.y * 2.2 - t * 1.15));
+    float width = mix(0.12, 0.3, uv.y);
+    float column = smoothstep(width, 0.0, abs(x));
+    float a = smoothstep(0.32, 0.75, n * column + column * 0.15);
+    a *= smoothstep(0.0, 0.18, uv.y) * smoothstep(1.0, 0.35, uv.y);
+    gl_FragColor = vec4(uColor, a * uOpacity);
+  }
+`;
+
+/* ---------- Scene ---------- */
+function createCup(canvas, { reducedMotion = false, mobile = false } = {}) {
+  const maxDpr = mobile ? 1.5 : 1.75;
+  let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(dpr);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  scene.environment = studioEnvironment(renderer);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+  camera.position.set(0, 0, 10);
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(4, 6, 7);
+  const back = new THREE.DirectionalLight(0xff9a5a, 1.6); back.position.set(-6, 1, -4);
+  scene.add(key, back, new THREE.AmbientLight(0xffffff, 0.22));
+
+  const geo = buildCup(128);
+  const glaze = new THREE.MeshPhysicalMaterial({ color: '#f4ede3', roughness: 0.27, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.4, sheenColor: new THREE.Color('#fff4e6') });
+  const foot = new THREE.MeshStandardMaterial({ color: '#8a6448', roughness: 0.92 });
+  const decalMat = new THREE.MeshPhysicalMaterial({ map: logoTexture(renderer), transparent: true, depthWrite: false, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.1, polygonOffset: true, polygonOffsetFactor: -2 });
+  const liquidMat = new THREE.MeshStandardMaterial({ map: latteTexture(renderer, null), roughness: 0.2, metalness: 0, envMapIntensity: 0.6 });
+
+  const root = new THREE.Group();
+  root.rotation.order = 'XZY';
+  const body = new THREE.Group();
+  body.position.y = -0.5;
+  body.add(
+    new THREE.Mesh(geo.body, glaze),
+    new THREE.Mesh(geo.foot, foot),
+    new THREE.Mesh(geo.handle, glaze),
+    new THREE.Mesh(geo.decal, decalMat),
+    new THREE.Mesh(geo.liquid, liquidMat),
+  );
+  const saucer = new THREE.Mesh(buildSaucer(128), new THREE.MeshPhysicalMaterial({ color: '#efe7dc', roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }));
+  saucer.position.y = -0.058;
+  saucer.visible = false;
+  body.add(saucer);
+  root.add(body);
+  scene.add(root);
+
+  // Two steam wisps, anchored at the coffee surface.
+  const steam = new THREE.Group();
+  const wispGeo = new THREE.PlaneGeometry(0.5, 1.5, 1, 48); wispGeo.translate(0, 0.75, 0);
+  const wisps = [0, 1].map((i) => new THREE.ShaderMaterial({
+    vertexShader: steamVert, fragmentShader: steamFrag, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    uniforms: { uTime: { value: 0 }, uSeed: { value: 1.7 + 4.3 * i }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color('#f6ecdf') } },
+  }));
+  const w0 = new THREE.Mesh(wispGeo, wisps[0]); w0.position.x = -0.06; w0.renderOrder = 2;
+  const w1 = new THREE.Mesh(wispGeo, wisps[1]); w1.position.set(0.08, 0.05, 0.05); w1.rotation.y = 0.6; w1.scale.set(0.9, 1.15, 1); w1.renderOrder = 2;
+  steam.add(w0, w1);
+  scene.add(steam);
+
+  const img = new Image();
+  const ready = new Promise((res) => {
+    img.onload = () => { liquidMat.map.dispose(); liquidMat.map = latteTexture(renderer, img); liquidMat.needsUpdate = true; res(); };
+    img.onerror = res;
+    setTimeout(res, 3000);
+  });
+  img.crossOrigin = 'anonymous';
+  img.src = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L9aBLooK83UsIA5UBnAskLC2RQ/hf_20261212_045517_f9ce1a52-1b40-4372-889f-388a5313a392.png';
+
+  // Viewport in world units at z = 0.
+  let vw = 1, vh = 1;
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    vw = vh * camera.aspect;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  window.addEventListener('pointermove', (e) => {
+    pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
+
+  const anchor = new THREE.Vector3();
+  const fps = { time: 0, frames: 0 };
+  let saucerScale = 0;
+  const clock = new THREE.Clock();
+  const K = 5.5;
+
+  function frame() {
+    requestAnimationFrame(frame);
+    const raw = clock.getDelta();
+    const dt = Math.min(raw, 0.05);
+    const t = clock.elapsedTime;
+    const wob = reducedMotion ? 0 : 1;
+
+    // Adaptive resolution: step the pixel ratio down if the frame rate sags.
+    if (raw < 0.25) {
+      fps.time += raw; fps.frames++;
+      if (fps.time > 2) { const rate = fps.frames / fps.time; fps.time = 0; fps.frames = 0; if (rate < 45 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); } }
+    }
+
+    pointer.x = damp(pointer.x, pointer.tx, 3, dt);
+    pointer.y = damp(pointer.y, pointer.ty, 3, dt);
+
+    const intro = stage.intro, pre = 1 - intro;
+    const v = Math.min(vh, 1.1 * vw);
+    const vel = THREE.MathUtils.clamp(stage.velocity, -80, 80) * wob;
+    const scale = cup.s * v * (0.5 + 0.5 * intro);
+    const x = cup.x * vw * 0.5 + pointer.x * v * 0.02 * wob;
+    const y = cup.y * vh * 0.5 + Math.sin(t * 1.1) * v * 0.012 * wob + pre * vh * 0.95 - pointer.y * v * 0.015 * wob;
+    const rx = cup.rx + 0.14 * pointer.y * wob + 0.0035 * vel + 0.02 * Math.sin(t * 0.9) * wob;
+    const ry = cup.ry + 0.35 * pointer.x * wob + 0.1 * Math.sin(t * 0.45) * wob - pre * Math.PI * 1.6;
+    const rz = cup.rz + 0.03 * Math.sin(t * 0.7) * wob - 0.0022 * vel + 0.5 * pre;
+
+    root.position.x = damp(root.position.x, x, K, dt);
+    root.position.y = damp(root.position.y, y, K, dt);
+    root.rotation.x = damp(root.rotation.x, rx, K, dt);
+    root.rotation.y = damp(root.rotation.y, ry, K, dt);
+    root.rotation.z = damp(root.rotation.z, rz, K, dt);
+    root.scale.setScalar(damp(root.scale.x, scale, K, dt));
+
+    const sTarget = THREE.MathUtils.clamp((cup.saucer - 0.4) / 0.6, 0, 1);
+    saucerScale = damp(saucerScale, sTarget, 6, dt);
+    saucer.scale.setScalar(Math.max(saucerScale, 1e-4));
+    saucer.visible = saucerScale > 0.01;
+    saucer.position.y = -0.058 - (1 - saucerScale) * 0.25;
+
+    // Steam rises from the coffee surface in world space (never tilts with the cup).
+    root.updateMatrixWorld();
+    anchor.set(0, FILL - 0.5, 0);
+    root.localToWorld(anchor);
+    steam.position.copy(anchor);
+    steam.scale.setScalar(root.scale.x);
+    const upright = Math.max(0, Math.cos(root.rotation.x)) * Math.max(0, Math.cos(root.rotation.z));
+    const target = reducedMotion ? 0 : cup.steam * intro * (0.35 + 0.65 * upright) * 0.55;
+    wisps.forEach((m) => { m.uniforms.uTime.value = t; m.uniforms.uOpacity.value = damp(m.uniforms.uOpacity.value, target, 3, dt); });
+
+    key.color.setRGB(stage.light.r, stage.light.g, stage.light.b);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+
+  return { ready };
+}
+
+/* ===== main.js ===== */
+// Cheen — page choreography.
+
+const { gsap, ScrollTrigger, Lenis } = window;
+gsap.registerPlugin(ScrollTrigger);
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const TAU = Math.PI * 2;
+
+/* ---------- Smooth scroll ---------- */
+let lenis = null;
+if (!reduced && Lenis) {
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  const id = a.getAttribute('href');
+  const el = id === '#top' ? document.body : $(id);
+  if (!el) return;
+  e.preventDefault();
+  if (lenis) lenis.scrollTo(id === '#top' ? 0 : el, { duration: 1.6 });
+  else (id === '#top' ? window.scrollTo(0, 0) : el.scrollIntoView());
+}));
+
+/* ---------- Chicago clock + open status ---------- */
+const HOURS = { 0: [7, 20], 1: [6.5, 21], 2: [6.5, 21], 3: [6.5, 21], 4: [6.5, 21], 5: [6.5, 21], 6: [7, 22] };
+const fmtTime = (h) => { const hr = Math.floor(h), m = Math.round((h - hr) * 60); const ap = hr >= 12 ? 'pm' : 'am'; const h12 = ((hr + 11) % 12) + 1; return m ? `${h12}:${String(m).padStart(2, '0')} ${ap}` : `${h12} ${ap}`; };
+function tickClock() {
+  const now = new Date();
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: false }).formatToParts(now).map((p) => [p.type, p.value]));
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+  const hr = (Number(parts.hour) % 24) + Number(parts.minute) / 60;
+  const [o, c] = HOURS[day];
+  const open = hr >= o && hr < c;
+  const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }).format(now).toLowerCase();
+  const next = open ? `open until ${fmtTime(c)}` : (hr < o ? `opens at ${fmtTime(o)}` : `opens at ${fmtTime(HOURS[(day + 1) % 7][0])}`);
+  $('[data-status]').textContent = `Chicago ${clock}, ${next}`;
+  $('[data-open-dot]').classList.toggle('is-open', open);
+}
+tickClock();
+setInterval(tickClock, 20000);
+
+/* ---------- Menu tabs ---------- */
+const tabs = $$('[role="tab"]');
+function selectTab(tab, focus) {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    const pane = document.getElementById(t.getAttribute('aria-controls'));
+    pane.hidden = !on;
+    if (on) { pane.classList.remove('is-entering'); void pane.offsetWidth; pane.classList.add('is-entering'); }
+  });
+  const key = tab.id.replace('tab-', '');
+  $$('.menu__photo img').forEach((img) => img.classList.toggle('is-active', img.dataset.photo === key));
+  if (focus) tab.focus();
+  ScrollTrigger.refresh();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+    }
+  });
+});
+$('.menu__photo img[data-photo="hot"]').classList.add('is-active');
+$('.menu__photo img[data-photo="hot"]').loading = 'eager';
+
+/* ---------- Custom cursor ---------- */
+const cursor = $('.cursor');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const ring = $('.cursor__ring'), dot = $('.cursor__dot');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  gsap.ticker.add(() => {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+  });
+  document.addEventListener('pointerover', (e) => cursor.classList.toggle('is-hover', !!e.target.closest('a, button')));
+}
+
+/* ---------- Manifesto word reveal ---------- */
+const manifesto = $('[data-reveal-words]');
+(function splitWords(el) {
+  [...el.childNodes].forEach((node) => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) frag.append(part);
+        else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
+      });
+      node.replaceWith(frag);
+    } else if (node.nodeType === 1) splitWords(node);
+  });
+})(manifesto);
+const words = $$('.w', manifesto);
+if (reduced) words.forEach((w) => w.classList.add('is-on'));
+else ScrollTrigger.create({
+  trigger: manifesto, start: 'top 78%', end: 'bottom 50%', scrub: true,
+  onUpdate: (self) => { const n = Math.round(self.progress * words.length); words.forEach((w, i) => w.classList.toggle('is-on', i < n)); },
+});
+
+/* ---------- A day at Cheen: pinned horizontal scroll ---------- */
+const day = $('#day');
+const track = $('.day__track');
+const fillBar = $('.day__fill');
+const dayInk = ['#1F130D', '#13233D', '#24140B', '#F2E6D2'];
+// Key-light color for each time of day: dawn, noon, golden hour, night.
+const dayLight = [{ r: 1, g: 0.8, b: 0.56 }, { r: 1, g: 0.97, b: 0.93 }, { r: 1, g: 0.6, b: 0.36 }, { r: 0.58, g: 0.68, b: 1 }];
+const baseLight = { r: 1, g: 0.86, b: 0.7 };
+const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+const pinEnd = () => '+=' + dist();
+const dayTween = gsap.to(track, {
+  x: () => -dist(), ease: 'none',
+  scrollTrigger: {
+    trigger: day, start: 'top top', end: pinEnd, pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
+    onUpdate: (self) => {
+      fillBar.style.transform = `scaleX(${self.progress})`;
+      const ink = dayInk[Math.min(3, Math.round(self.progress * 3))];
+      $('.day__progress').style.color = ink;
+      $('.day__bar').style.color = ink;
+    },
+  },
+});
+const dayLights = gsap.timeline({ scrollTrigger: { trigger: day, start: 'top top', end: pinEnd, scrub: true, invalidateOnRefresh: true } });
+dayLights.set(stage.light, { ...dayLight[0] }, 0);
+for (let i = 1; i < 4; i++) dayLights.to(stage.light, { ...dayLight[i], duration: 0.6, ease: 'none' }, i - 0.8);
+dayLights.to({}, { duration: 0.2 }, 2.8);
+gsap.fromTo(stage.light, { ...baseLight }, { ...dayLight[0], ease: 'none', immediateRender: false, scrollTrigger: { trigger: day, start: 'top bottom', end: 'top top', scrub: true } });
+gsap.fromTo(stage.light, { ...dayLight[3] }, { ...baseLight, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#menu', start: 'top bottom', end: 'top 40%', scrub: true } });
+
+if (!reduced) {
+  $$('.panel').forEach((panel) => {
+    const img = $('img', panel);
+    gsap.fromTo(img, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: dayTween, start: 'left right', end: 'right left', scrub: true } });
+    gsap.fromTo($('.panel__num', panel), { xPercent: 20 }, { xPercent: -20, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: dayTween, start: 'left right', end: 'right left', scrub: true } });
+  });
+  gsap.fromTo('.statement__photo img', { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.statement__photo', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.statement__title .line', { xPercent: (i) => [-12, 12, -6][i] }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.statement__title', start: 'top bottom', end: 'center center', scrub: true } });
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.hero__word', { yPercent: -30, scale: 0.92, autoAlpha: 0.12, ease: 'none' }, 0)
+    .to(['.hero__kicker', '.hero__foot'], { y: -80, autoAlpha: 0, ease: 'power1.in' }, 0);
+  gsap.fromTo('.footer__word', { yPercent: 45 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top 60%', end: 'bottom bottom', scrub: true } });
+}
+
+/* ---------- The cup: one scrubbed tween per section, always on screen ---------- */
+const O = Math.PI * 2;
+const toX = (px) => (px / window.innerWidth) * 2 - 1;
+const toY = (py) => 1 - (py / window.innerHeight) * 2;
+const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+const wide = () => window.innerWidth > 1000;
+
+// Menu: the cup comes to rest on the lower-left corner of the menu photo (sticky at 110px).
+const menuPose = (mobileFallback) => {
+  if (!wide()) return mobileFallback;
+  const r = $('.menu__photo').getBoundingClientRect();
+  return { x: toX(r.left + r.width * 0.12), y: toY(110 + r.height * 0.82) };
+};
+// Visit: the cup sits between the "Get directions" button and the storefront photo.
+const visitPose = () => {
+  const cta = $('.visit__cta'), photo = $('.visit__photo');
+  const at = docTop($('#visit')) - window.innerHeight * 0.15; // scroll where the tween lands
+  const c = cta.getBoundingClientRect(), p = photo.getBoundingClientRect();
+  const right = p.left > c.right + 40 ? p.left : window.innerWidth - 24;
+  return { x: toX((c.right + right) / 2), y: toY(docTop(cta) - at + c.height / 2) };
+};
+
+const lazy = (fn, k) => () => fn()[k];
+const D = {
+  hero:     { x: 0, y: -0.1, s: 0.46, rx: 0.3, ry: -0.45, rz: -0.08, saucer: 0, steam: 1 },
+  manifest: { x: 0.6, y: -0.02, s: 0.42, rx: 1, ry: O + 0.5, rz: 0.18, saucer: 0, steam: 0.5 },
+  day:      { x: -0.62, y: -0.04, s: 0.3, rx: 0.26, ry: 2 * O - 0.45, rz: -0.1, saucer: 0, steam: 0.85 },
+  dayEnd:   { x: -0.62, y: -0.02, s: 0.3, rx: 0.34, ry: 3 * O - 0.45, rz: 0.08, saucer: 0, steam: 0.85 },
+  menu:     { x: lazy(() => menuPose({ x: 0.6 }), 'x'), y: lazy(() => menuPose({ y: -0.1 }), 'y'), s: 0.26, rx: 0.42, ry: 3.5 * O + 0.6, rz: 0.14, saucer: 0, steam: 0.5 },
+  stmtIn:   { x: 1.12, y: 0.16, s: 0.48, rx: 0.2, ry: 4 * O, rz: -0.4, saucer: 0, steam: 0.2 },
+  stmtOut:  { x: -1.12, y: -0.16, s: 0.48, rx: 0.2, ry: 5.25 * O, rz: 0.4, saucer: 0, steam: 0.2 },
+  visit:    { x: lazy(visitPose, 'x'), y: lazy(visitPose, 'y'), s: 0.3, rx: 0.3, ry: 6 * O - 0.45, rz: -0.08, saucer: 0, steam: 0.8 },
+  footer:   { x: 0, y: 0.1, s: 0.36, rx: 0.42, ry: 7 * O - 0.4, rz: 0, saucer: 1, steam: 1 },
+};
+const M = {
+  hero:     { x: -0.04, y: 0.1, s: 0.5, rx: 0.3, ry: -0.45, rz: -0.08, saucer: 0, steam: 1 },
+  manifest: { x: 0.5, y: 0.62, s: 0.36, rx: 1, ry: O + 0.5, rz: 0.18, saucer: 0, steam: 0.4 },
+  day:      { x: -0.44, y: 0.42, s: 0.27, rx: 0.26, ry: 2 * O - 0.45, rz: -0.1, saucer: 0, steam: 0.8 },
+  dayEnd:   { x: -0.44, y: 0.42, s: 0.27, rx: 0.34, ry: 3 * O - 0.45, rz: 0.08, saucer: 0, steam: 0.8 },
+  menu:     { x: 0.6, y: 0.64, s: 0.32, rx: 0.42, ry: 3.5 * O + 0.6, rz: 0.14, saucer: 0, steam: 0.4 },
+  stmtIn:   { x: 1.4, y: 0.3, s: 0.6, rx: 0.2, ry: 4 * O, rz: -0.4, saucer: 0, steam: 0.2 },
+  stmtOut:  { x: -1.4, y: -0.3, s: 0.6, rx: 0.2, ry: 5.25 * O, rz: 0.4, saucer: 0, steam: 0.2 },
+  visit:    { x: lazy(visitPose, 'x'), y: lazy(visitPose, 'y'), s: 0.3, rx: 0.3, ry: 6 * O - 0.45, rz: -0.08, saucer: 0, steam: 0.7 },
+  footer:   { x: 0, y: 0.1, s: 0.42, rx: 0.42, ry: 7 * O - 0.4, rz: 0, saucer: 1, steam: 1 },
+};
+
+const mm = gsap.matchMedia();
+let cupTweens = [];
+mm.add({ desktop: '(min-width: 721px)', mobile: '(max-width: 720px)' }, (ctx) => {
+  const P = ctx.conditions.desktop ? D : M;
+  const resolve = (pose) => Object.fromEntries(Object.entries(pose).map(([k, v]) => [k, typeof v === 'function' ? v() : v]));
+  gsap.set(cup, resolve(P.hero));
+  cupTweens = [];
+  const f = (from, to, st, ease = 'power1.inOut') => { const tw = gsap.fromTo(cup, { ...from }, {
+    ...to, ease, immediateRender: false,
+    scrollTrigger: { scrub: true, invalidateOnRefresh: true, ...st },
+  }); cupTweens.push(tw); return tw; };
+  f(P.hero, P.manifest, { trigger: '#manifesto', start: 'top bottom', end: 'top 15%' });
+  f(P.manifest, P.day, { trigger: day, start: 'top bottom', end: 'top top' });
+  f(P.day, P.dayEnd, { trigger: day, start: 'top top', end: pinEnd }, 'none');
+  f(P.dayEnd, P.menu, wide()
+    ? { trigger: '#menu', start: 'top bottom', endTrigger: '.menu__photo', end: 'top 110px' }
+    : { trigger: '#menu', start: 'top bottom', end: 'top 20%' });
+  f(P.menu, P.stmtIn, { trigger: '.statement', start: 'top bottom', end: 'top top' });
+  f(P.stmtIn, P.stmtOut, { trigger: '.statement', start: 'top top', end: 'bottom bottom' }, 'none');
+  f(P.stmtOut, P.visit, { trigger: '#visit', start: 'top bottom', end: 'top 15%' });
+  f(P.visit, P.footer, { trigger: '.footer', start: 'top bottom', end: 'bottom bottom' });
+});
+
+// After every refresh, re-apply the cup poses in page order so the cup matches the
+// current scroll position (otherwise the last section's start pose wins on load).
+function syncCup() {
+  const ts = cupTweens.filter((t) => t.scrollTrigger);
+  ts.slice().reverse().forEach((t) => { if (t.scrollTrigger.progress === 0) t.progress(1e-4).progress(0); });
+  ts.forEach((t) => { if (t.scrollTrigger.progress > 0) t.progress(t.scrollTrigger.progress); });
+}
+ScrollTrigger.addEventListener('refresh', () => requestAnimationFrame(syncCup));
+
+if (lenis) lenis.on('scroll', (l) => { stage.velocity = l.velocity; });
+
+/* ---------- Boot ---------- */
+const counter = $('[data-count]');
+const loader = $('.loader');
+let shown = 0;
+const countTo = (n) => gsap.to({ v: shown }, { v: n, duration: 0.6, ease: 'power2.out', onUpdate() { shown = this.targets()[0].v; counter.textContent = Math.round(shown); } });
+
+(async function boot() {
+  const t0 = performance.now();
+  countTo(30);
+  await Promise.race([
+    Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'), document.fonts.load('700 20px "Big Shoulders Text"')]),
+    new Promise((r) => setTimeout(r, 2500)),
+  ]);
+  countTo(60);
+
+  let scene = null;
+  try { scene = createCup($('#cup'), { reducedMotion: reduced, mobile: !wide() }); await scene.ready; }
+  catch (err) { console.warn('3D cup unavailable', err); $('.cup-stage').remove(); }
+  countTo(100);
+  await new Promise((r) => setTimeout(r, Math.max(0, 1300 - (performance.now() - t0))));
+
+  ScrollTrigger.refresh();
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  loader.classList.add('is-done');
+  document.body.classList.remove('is-loading');
+  if (lenis) lenis.start();
+
+  if (reduced) { stage.intro = 1; return; }
+  gsap.to(stage, { intro: 1, duration: 2.8, ease: 'expo.out', delay: 0.25 });
+  gsap.from('.hero__word span', { yPercent: 105, duration: 1.7, ease: 'expo.out', stagger: { each: 0.08, from: 'center' }, delay: 0.05 });
+  gsap.from(['.hero__kicker', '.hero__foot'], { autoAlpha: 0, y: 18, duration: 1.1, ease: 'power3.out', delay: 0.75, stagger: 0.06 });
+})();
+</script>
+</body>
+</html>
