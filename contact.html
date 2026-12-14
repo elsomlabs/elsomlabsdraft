@@ -341,6 +341,7 @@ btn.addEventListener('keydown',function(e){var o=dd.classList.contains('open');
  else if((e.key==='Enter'||e.key===' ')&&o){e.preventDefault();pick(ai)}
  else if(e.key==='Escape'&&o){open(false)}});
 document.addEventListener('click',function(e){if(!dd.contains(e.target))open(false)});
+var q=new URLSearchParams(location.search).get('interest'),qm={'web-design':0,'ai-media':1,'software':2};if(q in qm){var qi=qm[q],qt=opts[qi].textContent;hid.value=qt;btn.querySelector('.ph').textContent=qt;btn.classList.add('set');opts.forEach(function(x,k){x.setAttribute('aria-selected',k===qi)})}
 var f=document.getElementById('cf'),note=document.getElementById('cf-note');
 f.addEventListener('input',function(e){e.target.classList.remove('err')});
 f.addEventListener('submit',function(e){e.preventDefault();var bad=[];
